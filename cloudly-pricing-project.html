@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compare Cloudly Starter, Pro and Business pricing plans.">
+  <title>Cloudly Pricing</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #172554;
+      --muted: #475569;
+      --muted-light: #64748b;
+      --brand: #4f46e5;
+      --brand-dark: #3730a3;
+      --surface: #ffffff;
+      --page: #f5f7ff;
+      --line: #c7d2fe;
+      --focus: #0f766e;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      padding: 56px 20px 64px;
+      font-family: Arial, Helvetica, sans-serif;
+      color: var(--ink);
+      background:
+        radial-gradient(ellipse at 50% 0%, #e0e7ff 0, transparent 42%),
+        var(--page);
+    }
+
+    .page-header {
+      max-width: 760px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    h1 {
+      margin: 0 0 12px;
+      font-size: clamp(2rem, 5vw, 2.8rem);
+      letter-spacing: -0.04em;
+    }
+
+    .lead {
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+
+    .billing-wrap {
+      display: flex;
+      justify-content: center;
+      margin: 30px 0 38px;
+    }
+
+    .billing {
+      display: inline-flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 8px;
+      padding: 8px;
+      background: var(--surface);
+      border: 1px solid #e2e8f0;
+      border-radius: 14px;
+      box-shadow: 0 8px 24px rgb(30 58 138 / 8%);
+    }
+
+    .billing-label {
+      padding: 0 8px;
+      color: var(--muted);
+      font-size: 0.9rem;
+      font-weight: 700;
+    }
+
+    .billing button {
+      min-height: 42px;
+      padding: 10px 16px;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      color: var(--ink);
+      font: inherit;
+      font-weight: 700;
+      cursor: pointer;
+      transition: background-color .2s ease, color .2s ease;
+    }
+
+    .billing button[aria-pressed="true"] {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .save {
+      display: inline-block;
+      margin-left: 4px;
+      color: #0f766e;
+      font-size: .75rem;
+      font-weight: 700;
+    }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      align-items: stretch;
+      gap: 22px;
+      max-width: 1060px;
+      margin: 0 auto;
+    }
+
+    .card {
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+      padding: 30px;
+      border: 1px solid #e2e8f0;
+      border-radius: 20px;
+      background: var(--surface);
+      box-shadow: 0 10px 30px rgb(30 58 138 / 9%);
+      transition: transform .25s ease, box-shadow .25s ease;
+    }
+
+    .card.popular {
+      border: 2px solid var(--brand);
+      transform: scale(1.025);
+    }
+
+    .ribbon {
+      position: absolute;
+      top: 16px;
+      right: 16px;
+      padding: 7px 10px;
+      border-radius: 999px;
+      background: var(--brand);
+      color: #ffffff;
+      font-size: .68rem;
+      font-weight: 800;
+      letter-spacing: .04em;
+    }
+
+    .ribbon.best-value { background: #0f766e; }
+
+    .plan-name {
+      margin: 8px 0 10px;
+      font-size: 1.35rem;
+    }
+
+    .desc {
+      min-height: 48px;
+      margin: 0;
+      color: var(--muted);
+      line-height: 1.55;
+    }
+
+    .price {
+      margin: 24px 0 5px;
+      font-size: clamp(2.1rem, 4vw, 2.55rem);
+      font-weight: 800;
+      letter-spacing: -.04em;
+    }
+
+    .price-unit {
+      color: var(--muted);
+      font-size: .9rem;
+      font-weight: 400;
+      letter-spacing: 0;
+    }
+
+    .billing-note {
+      min-height: 20px;
+      margin: 0 0 16px;
+      color: var(--muted-light);
+      font-size: .8rem;
+    }
+
+    .features-title {
+      margin: 8px 0 6px;
+      font-size: .85rem;
+    }
+
+    .features {
+      flex: 1;
+      margin: 0 0 24px;
+      padding-left: 20px;
+      color: var(--muted);
+      line-height: 1.9;
+    }
+
+    .features li::marker { color: #0f766e; }
+
+    .cta {
+      display: block;
+      width: 100%;
+      padding: 13px 16px;
+      border: 2px solid var(--brand);
+      border-radius: 10px;
+      background: #eef2ff;
+      color: var(--brand-dark);
+      text-align: center;
+      text-decoration: none;
+      font-weight: 800;
+      transition: background-color .2s ease, color .2s ease, transform .2s ease;
+    }
+
+    .popular .cta {
+      background: var(--brand);
+      color: #ffffff;
+    }
+
+    .cta:hover {
+      background: var(--brand-dark);
+      color: #ffffff;
+      transform: translateY(-2px);
+    }
+
+    :focus-visible {
+      outline: 3px solid var(--focus);
+      outline-offset: 4px;
+    }
+
+    .page-footer {
+      max-width: 1060px;
+      margin: 30px auto 0;
+      color: var(--muted-light);
+      text-align: center;
+      font-size: .82rem;
+      line-height: 1.5;
+    }
+
+    @media (hover: hover) and (pointer: fine) {
+      .card:hover {
+        transform: translateY(-6px);
+        box-shadow: 0 16px 32px rgb(15 23 42 / 15%);
+      }
+      .card.popular:hover {
+        transform: translateY(-6px) scale(1.025);
+      }
+    }
+
+    @media (max-width: 800px) {
+      .cards {
+        grid-template-columns: minmax(0, 1fr);
+        max-width: 480px;
+      }
+      .card { padding: 28px; }
+      .card.popular { order: -1; }
+    }
+
+    @media (max-width: 420px) {
+      body { padding: 38px 14px 44px; }
+      .billing { gap: 4px; }
+      .billing-label { width: 100%; text-align: center; }
+      .billing button { flex: 1; padding-inline: 12px; }
+      .card { padding: 24px 20px; }
+      .ribbon { top: 12px; right: 12px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        scroll-behavior: auto !important;
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition: none !important;
+      }
+      .card:hover, .card.popular:hover, .cta:hover { transform: none; }
+    }
+  </style>
+</head>
+<body>
+  <header class="page-header">
+    <h1>Simple plans. Bigger possibilities.</h1>
+    <p class="lead">Choose the plan that works for your team. Start free and upgrade as you grow.</p>
+  </header>
+
+  <main>
+    <div class="billing-wrap">
+      <div class="billing" role="group" aria-label="Choose billing period">
+        <span class="billing-label">Billing:</span>
+        <button id="monthly" type="button" aria-pressed="true" class="active">Monthly</button>
+        <button id="yearly" type="button" aria-pressed="false">Yearly <span class="save">Save 20%</span></button>
+      </div>
+    </div>
+
+    <section class="cards" aria-label="Cloudly pricing plans">
+      <article class="card">
+        <h2 class="plan-name">Starter</h2>
+        <p class="desc">For personal projects and getting started.</p>
+        <p class="price" data-monthly="0" data-yearly="0">
+          <span class="amount">$0</span><span class="price-unit"> / month</span>
+        </p>
+        <p class="billing-note">Free forever</p>
+        <h3 class="features-title">What's included</h3>
+        <ul class="features">
+          <li>Up to 2 projects</li>
+          <li>Basic analytics</li>
+          <li>Community support</li>
+          <li>1 team member</li>
+          <li>Core templates</li>
+        </ul>
+        <a class="cta" href="mailto:hello@cloudly.example?subject=Cloudly%20Starter">Get started</a>
+      </article>
+
+      <article class="card popular">
+        <span class="ribbon">POPULAR</span>
+        <h2 class="plan-name">Pro</h2>
+        <p class="desc">For growing teams that need more room to move.</p>
+        <p class="price" data-monthly="19" data-yearly="182">
+          <span class="amount">$19</span><span class="price-unit"> / month</span>
+        </p>
+        <p class="billing-note">Billed monthly</p>
+        <h3 class="features-title">Everything in Starter, plus</h3>
+        <ul class="features">
+          <li>Unlimited projects</li>
+          <li>Advanced analytics</li>
+          <li>Priority support</li>
+          <li>Up to 10 team members</li>
+          <li>Custom workflows</li>
+        </ul>
+        <a class="cta" href="mailto:hello@cloudly.example?subject=Cloudly%20Pro">Choose Pro</a>
+      </article>
+
+      <article class="card">
+        <span class="ribbon best-value">BEST VALUE</span>
+        <h2 class="plan-name">Business</h2>
+        <p class="desc">Powerful tools for established and scaling teams.</p>
+        <p class="price" data-monthly="39" data-yearly="374">
+          <span class="amount">$39</span><span class="price-unit"> / month</span>
+        </p>
+        <p class="billing-note">Billed monthly</p>
+        <h3 class="features-title">Everything in Pro, plus</h3>
+        <ul class="features">
+          <li>Unlimited team members</li>
+          <li>Team permissions</li>
+          <li>Dedicated support</li>
+          <li>Advanced security controls</li>
+          <li>Custom onboarding</li>
+        </ul>
+        <a class="cta" href="mailto:hello@cloudly.example?subject=Cloudly%20Business">Choose Business</a>
+      </article>
+    </section>
+  </main>
+
+  <footer class="page-footer">
+    Prices are sample project data for demonstration purposes. Yearly plans are approximately 20% less than paying monthly for 12 months.
+  </footer>
+
+  <script>
+    const monthlyButton = document.getElementById("monthly");
+    const yearlyButton = document.getElementById("yearly");
+    const prices = document.querySelectorAll(".price");
+    const billingNotes = document.querySelectorAll(".billing-note");
+
+    function setPeriod(period) {
+      const isYearly = period === "yearly";
+
+      prices.forEach((price) => {
+        const amount = price.dataset[period];
+        const amountElement = price.querySelector(".amount");
+        const unitElement = price.querySelector(".price-unit");
+
+        amountElement.textContent = `$${amount}`;
+        unitElement.textContent = isYearly ? " / year" : " / month";
+      });
+
+      billingNotes.forEach((note, index) => {
+        if (index === 0) {
+          note.textContent = "Free forever";
+        } else {
+          note.textContent = isYearly ? "Billed annually" : "Billed monthly";
+        }
+      });
+
+      monthlyButton.setAttribute("aria-pressed", String(!isYearly));
+      yearlyButton.setAttribute("aria-pressed", String(isYearly));
+      monthlyButton.classList.toggle("active", !isYearly);
+      yearlyButton.classList.toggle("active", isYearly);
+    }
+
+    monthlyButton.addEventListener("click", () => setPeriod("monthly"));
+    yearlyButton.addEventListener("click", () => setPeriod("yearly"));
+    setPeriod("monthly");
+  </script>
+</body>
+</html>
